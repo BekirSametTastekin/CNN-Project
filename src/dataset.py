@@ -61,7 +61,7 @@ def get_dataloaders(batch_size=64, data_dir="./dataset"):
     train_transform = transforms.Compose([
         transforms.Resize((32, 32)),
         transforms.RandomHorizontalFlip(p=0.5),
-        transforms.RandomRotation(degrees=10),
+        transforms.RandomAffine(degrees=10, translate=(0.08, 0.08), scale=(0.8, 1.05)),
         transforms.ToTensor(),
         transforms.Normalize(mean=[0.5], std=[0.5])
     ])
@@ -128,5 +128,4 @@ if __name__ == "__main__":
     images, labels = next(iter(train_loader))
     print(f"Bir Yığının (Batch) Tensör Boyutu: {images.shape} -> (Batch, Kanal=1, Yükseklik=32, Genişlik=32)")
 
-    # GitHub sunumu için ilk görselimizi üretelim
     save_sample_grid(train_loader)

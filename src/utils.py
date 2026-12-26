@@ -3,7 +3,7 @@ import torch
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
-from sklearn.metrics import confusion_matrix, classification_report, accuracy_score, precision_score, recall_score, f1_score
+from sklearn.metrics import confusion_matrix, classification_report, accuracy_score, precision_score, recall_score, f1_score, cohen_kappa_score
 
 def plot_training_curves(history, save_path="./assets/training_curves.png"):
     """Eğitim ve Doğrulama Kayıp (Loss) / Doğruluk (Accuracy) eğrilerini çizer ve kaydeder."""
@@ -62,6 +62,7 @@ def evaluate_and_plot_cm(model, test_loader, device, save_path="./assets/confusi
     prec = precision_score(all_labels, all_preds) * 100
     rec = recall_score(all_labels, all_preds) * 100
     f1 = f1_score(all_labels, all_preds) * 100
+    kappa = cohen_kappa_score(all_labels, all_preds)
 
     print("\n" + "=" * 55)
     print("             TEST SETİ NİHAİ PERFORMANS RAPORU")
@@ -70,6 +71,7 @@ def evaluate_and_plot_cm(model, test_loader, device, save_path="./assets/confusi
     print(f"Kesinlik (Precision)      : %{prec:.2f}")
     print(f"Duyarlılık (Recall)       : %{rec:.2f}")
     print(f"F1-Skoru (F1-Score)       : %{f1:.2f}")
+    print(f"Cohen's Kappa Skoru       : {kappa:.4f}")
     print("-" * 55)
     print(classification_report(all_labels, all_preds, target_names=["Çanta Değil (0)", "Çanta (1)"]))
 
@@ -88,7 +90,7 @@ def evaluate_and_plot_cm(model, test_loader, device, save_path="./assets/confusi
     plt.close()
     print(f"[BİLGİ] Karmaşıklık matrisi kaydedildi: {save_path}")
 
-    return {"accuracy": acc, "precision": prec, "recall": rec, "f1": f1}
+    return {"accuracy": acc, "precision": prec, "recall": rec, "f1": f1, "kappa": kappa}
 
 
 def save_feature_maps_and_kernels(model, test_loader, device,

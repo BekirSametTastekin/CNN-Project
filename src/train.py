@@ -107,7 +107,7 @@ def train_model(epochs=10, batch_size=64, lr=0.001):
     print("-" * 60)
     print(f"[TAMAMLANDI] Eğitim {elapsed:.1f} saniyede bitti! En İyi Val Doğruluğu: %{best_val_acc:.2f}")
 
-    # 5. GitHub Sunumu İçin Grafikleri ve Görselleştirmeleri Üret
+    # 5. GitHub Sunumu İçin Grafikleri ve Görselleştirmeler
     plot_training_curves(history, save_path="./assets/training_curves.png")
 
     # En iyi ağırlıkları yükle ve Test Seti üzerinde değerlendir
