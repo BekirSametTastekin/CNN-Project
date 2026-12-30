@@ -7,7 +7,7 @@ class BagClassifierCNN(nn.Module):
     use_regularization=True  -> BatchNorm + Dropout aktif (İyileştirilmiş Model)
     use_regularization=False -> Sadece CONV + RELU + POOL + FC (Temel/Baseline Model)
     """
-    def __init__(self, use_regularization=True, dropout_rate=0.4):
+    def __init__(self, use_regularization=True, dropout_rate=0.4, num_classes=1):
         super(BagClassifierCNN, self).__init__()
         self.use_regularization = use_regularization
 
@@ -37,7 +37,7 @@ class BagClassifierCNN(nn.Module):
         self.fc1 = nn.Linear(64 * 4 * 4, 128)  # 1024 -> 128
         self.relu_fc = nn.ReLU()
         self.dropout = nn.Dropout(p=dropout_rate) if use_regularization else nn.Identity()
-        self.fc2 = nn.Linear(128, 1)           # İkili sınıflandırma çıkışı (Logit)
+        self.fc2 = nn.Linear(128, num_classes)  # 1: çanta/değil, 10: Fashion-MNIST sınıfları
 
     def forward(self, x):
         # Öznitelik Çıkarımı (Feature Extraction)
